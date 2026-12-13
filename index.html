@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travaillons avec l’IA ! — De la conversation au projet</title>
+<meta name="description" content="Vous savez déjà dialoguer avec l’IA. Découvrez comment travailler avec elle : trois méthodes à essayer le jour même. Un projet pédagogique de Jean-François Baijot.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Travaillons avec l’IA ! — De la conversation au projet">
+<meta property="og:description" content="Vous savez déjà dialoguer avec l’IA. Découvrez comment travailler avec elle : trois méthodes à essayer le jour même.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e3a3a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%232f7d70'/%3E%3Ccircle cx='22' cy='20' r='6' fill='%23e8a020'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css?v=0.1.3">
+</head>
+<body>
+<a href="#main" class="skip" data-t="common.skip"></a>
+<header class="top"><div class="in">
+  <select id="language" hidden></select>
+  <a class="brand" href="#accueil" id="brand"></a>
+  <nav id="nav"></nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+<!-- ===================== Accueil ===================== -->
+<div class="page" id="p-accueil">
+  <div class="hero">
+    <h1 id="heroT"></h1>
+    <p class="sub" data-t="home.sub"></p>
+    <p class="byline" data-t="common.author"></p>
+    <a class="btn start" href="#regles" id="toStart" data-t="home.bStart" style="display:inline-block;text-decoration:none"></a>
+  <div class="opening">
+    <p class="hook" data-t="home.intro.0"></p>
+    <p class="hook last" data-t="home.intro.1"></p>
+  </div>
+  </div>
+  <section class="card" id="threeSec">
+    <h2 data-t="home.hThree"></h2>
+    <div class="cards" id="three"></div>
+    <p class="tipline"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8v.5h6V16c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z" fill="currentColor"/><rect x="9" y="17.6" width="6" height="1.8" rx=".9" fill="currentColor"/><rect x="10" y="20.2" width="4" height="1.6" rx=".8" fill="currentColor"/></svg><span data-t="home.pThree"></span></p>
+  </section>
+  <p class="after"><a href="#quand" data-t="home.end"></a></p>
+  <p class="further"><span data-t="common.further"></span> <a href="https://jfbaijot.github.io/ouvrons-la-machine/" target="_blank" rel="noopener noreferrer" data-t="common.other"></a></p>
+</div>
+
+<div class="page" id="p-regles">
+  <div class="kicker" data-k="1"></div><h1 data-title="regles"></h1>
+  <section class="card" id="discover1">
+    <span class="step" data-t="common.disc"></span>
+    <div id="rIntro">
+      <h2 data-t="regles.open"></h2>
+      <p data-t="regles.whySort"></p>
+      <h3 data-t="regles.summaries"></h3>
+      <p class="note caption"><span class="badge illu" data-t="common.illu"></span> <span data-t="common.exchange"></span></p>
+      <div id="conversations"></div>
+      <p data-t="regles.starts"></p>
+      <button type="button" class="btn" id="sort" data-t="regles.sort"></button>
+    </div>
+    <div id="rSort" hidden>
+      <div class="rowline"><strong id="counter"></strong><span class="badge illu" data-t="common.illu"></span></div>
+      <p class="sprompt" id="statement"></p>
+      <div class="sanswer"><small data-t="regles.evidence"></small><span id="excerpt"></span></div>
+      <div class="sr" id="classify" data-t="regles.classify"></div>
+      <div class="seg" id="categories" role="group" aria-labelledby="classify"></div>
+      <div aria-live="polite" aria-atomic="true"><div class="fb" id="sortFb"></div></div>
+      <button type="button" class="btn" id="rNext" data-t="common.next"></button>
+    </div>
+    <div id="rFinal" hidden>
+      <div id="recap"></div>
+      <p class="verdict" data-t="regles.decision"></p>
+      <h2 id="keep" data-t="regles.keep"></h2>
+      <button type="button" class="btn" id="adopt" aria-controls="adopted" data-t="regles.adopt"></button>
+      <p class="verdict" id="pref" data-t="regles.pref"></p>
+      <div class="seg" id="confirm" role="group" aria-labelledby="pref"></div>
+      <div id="adopted" hidden>
+        <div class="srcline" id="instructions" aria-live="polite">
+          <b data-t="regles.rules"></b><ul id="rules"></ul>
+        </div>
+        <button type="button" class="btn" id="sendRequest" aria-controls="newRequest" aria-expanded="false" data-t="regles.sendRequest"></button>
+        <div id="newRequest" hidden>
+          <h2 id="requestTitle" data-t="regles.task"></h2>
+          <p data-t="regles.draft"></p>
+          <p class="sprompt" id="rReq" data-t="regles.request"></p>
+          <p class="verdict" id="compareIntro" data-t="regles.compare"></p>
+          <p class="note caption"><span class="badge illu" data-t="common.illu"></span> <span data-t="common.illustrated"></span></p>
+          <div class="seg" id="compare" role="group" aria-labelledby="compareIntro"></div>
+          <div id="outcome" aria-live="polite" aria-atomic="true">
+            <h3 data-t="regles.available"></h3>
+            <div id="inputs"></div>
+            <ul id="inputsList"></ul>
+            <div class="sanswer" id="sample"></div>
+            <div class="verdict" id="difference"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn quiet" id="rAgain" data-t="common.again"></button>
+  </section>
+  <section class="card">
+    <span class="step why" data-t="common.why"></span>
+    <h2 data-t="regles.whyTitle"></h2>
+    <p data-t="regles.why.0"></p>
+    <p data-t="regles.why.1"></p>
+    <p data-t="regles.why.2"></p>
+  </section>
+  <section class="card tip" data-sec="astuce" id="tip1">
+    <span class="step tipstep" data-t="common.use"></span>
+    <p class="tiphead" id="try1"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8v.5h6V16c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z" fill="currentColor"/><rect x="9" y="17.6" width="6" height="1.8" rx=".9" fill="currentColor"/><rect x="10" y="20.2" width="4" height="1.6" rx=".8" fill="currentColor"/></svg><span data-t="tip.head"></span></p>
+    <div class="seg" id="tipMode" role="group" aria-labelledby="try1"></div>
+    <div id="prompt-start" class="prompt">
+      <h2 data-t="tip.start.title"></h2>
+    <p class="sprompt tipreq" id="copy-start" data-t="tip.start.request"></p>
+    <button class="btn" data-copy="copy-start" data-t="tip.copy"></button>
+    <p class="tipmsg" aria-live="polite"></p>
+    <p class="tipafter" data-t="tip.start.after"></p>
+    </div>
+    <div id="prompt-extract" class="prompt">
+      <h2 data-t="tip.extract.title"></h2>
+    <p class="sprompt tipreq" id="copy-extract" data-t="tip.extract.request"></p>
+    <button class="btn" data-copy="copy-extract" data-t="tip.copy"></button>
+    <p class="tipmsg" aria-live="polite"></p>
+    <p class="tipafter" data-t="tip.extract.after"></p>
+    </div>
+  </section>
+  <section class="card when">
+    <span class="step" data-t="common.when"></span>
+    <p><strong data-t="regles.when.yes.0"></strong> <span data-t="regles.when.yes.1"></span></p>
+    <p><strong data-t="regles.when.no.0"></strong> <span data-t="regles.when.no.1"></span></p>
+    
+  </section>
+  <section class="card more">
+    <span class="step deeper" data-t="common.deeper"></span>
+    <button class="btn quiet morebtn" aria-expanded="false" aria-controls="more1" data-t="regles.more"></button>
+  </section>
+  <div id="more1" class="gone">
+    <section class="card">
+      <h2 data-t="regles.places"></h2>
+      <ul id="places"></ul>
+      <p class="verdict" data-t="regles.reason"></p>
+      <p data-t="regles.products.0"></p>
+    <p data-t="regles.products.1"></p>
+      <p class="note" data-t="regles.date"></p>
+    </section>
+    <button class="btn quiet" data-close data-t="common.close"></button>
+  </div>
+  <section class="card nextc">
+    <p class="ask" data-t="regles.end"></p>
+    <a class="btn" href="#fiche" data-t="common.nextDisc"></a>
+  </section>
+</div>
+
+<div class="page" id="p-fiche">
+  <div class="kicker" data-k="2"></div><h1 data-title="fiche"></h1>
+  <section class="card" id="discover2">
+    <span class="step" data-t="common.disc"></span>
+    <div id="compose">
+      <h2 data-t="fiche.open"></h2>
+      <p data-t="fiche.problem"></p>
+      <p id="pick" class="verdict" data-t="fiche.pick"></p>
+      <div class="seg" id="options" role="group" aria-labelledby="pick"></div>
+      <div class="sr" id="event" aria-live="polite"></div>
+    </div>
+    <div class="srcline" id="sheet">
+      <div class="rowline"><b data-t="fiche.title"></b>
+        <div><button class="btn" data-copy="plain" data-t="fiche.copy"></button>
+      <p class="tipmsg" aria-live="polite"></p></div>
+      </div>
+      <div id="paper"></div>
+    </div>
+    <div id="send">
+      <button type="button" class="btn quiet" id="clear" data-t="fiche.clear"></button>
+      <p id="privacy" data-t="fiche.reminder"></p>
+      <button type="button" class="btn" id="transfer" aria-describedby="privacy" data-t="fiche.transfer"></button>
+    </div>
+    <div id="simulation" hidden>
+      <h2 data-t="fiche.new"></h2>
+      <p data-t="fiche.available"></p>
+      <p class="note caption"><span class="badge illu" data-t="common.illu"></span> <span data-t="common.simulated"></span></p>
+      <p class="sprompt" data-t="fiche.request"></p>
+      <div class="sanswer" id="reply" aria-live="polite"></div>
+      <h3 data-t="fiche.missing"></h3><div id="missing"></div>
+      <h3 data-t="fiche.unneeded"></h3><div id="unneeded"></div>
+      <p class="verdict" id="verdict"></p>
+      <button type="button" class="btn" id="edit" data-t="fiche.edit"></button>
+    </div>
+  </section>
+  <section class="card">
+    <span class="step why" data-t="common.why"></span>
+    <h2 id="learnQ" data-t="fiche.learn.q"></h2>
+    <div class="seg" id="learn" role="group" aria-labelledby="learnQ"></div>
+    <div aria-live="polite" aria-atomic="true"><div class="fb" id="learnFb"></div></div>
+    <h2 id="visibleQ" data-t="fiche.visible.q"></h2>
+    <div class="seg" id="visible" role="group" aria-labelledby="visibleQ"></div>
+    <div aria-live="polite" aria-atomic="true"><div class="fb" id="visibleFb"></div></div>
+    <p class="verdict" data-t="fiche.recap"></p>
+    <p class="verdict" data-t="fiche.recapWhy"></p>
+  </section>
+  <section class="card tip" data-sec="astuce" id="tip2">
+    <span class="step tipstep" data-t="common.use"></span>
+    <p class="tiphead" id="try2"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8v.5h6V16c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z" fill="currentColor"/><rect x="9" y="17.6" width="6" height="1.8" rx=".9" fill="currentColor"/><rect x="10" y="20.2" width="4" height="1.6" rx=".8" fill="currentColor"/></svg><span data-t="tip.head"></span></p>
+    <div id="prompt-handover" class="prompt">
+      <h2 data-t="tip.handover.title"></h2>
+    <p class="sprompt tipreq" id="copy-handover" data-t="tip.handover.request"></p>
+    <button class="btn" data-copy="copy-handover" data-t="tip.copy"></button>
+    <p class="tipmsg" aria-live="polite"></p>
+    <p class="tipafter" data-t="tip.handover.after"></p>
+    </div>
+    <div id="prompt-resume" class="prompt">
+      <h2 data-t="tip.resume.title"></h2>
+    <p class="sprompt tipreq" id="copy-resume" data-t="tip.resume.request"></p>
+    <button class="btn" data-copy="copy-resume" data-t="tip.copy"></button>
+    <p class="tipmsg" aria-live="polite"></p>
+    </div>
+  </section>
+  <section class="card when">
+    <span class="step" data-t="common.when"></span>
+    <p><strong data-t="fiche.when.yes.0"></strong> <span data-t="fiche.when.yes.1"></span></p>
+    <p><strong data-t="fiche.when.no.0"></strong> <span data-t="fiche.when.no.1"></span></p>
+    <p data-t="fiche.when.extra"></p>
+  </section>
+  <section class="card more">
+    <span class="step deeper" data-t="common.deeper"></span>
+    <button class="btn quiet morebtn" aria-expanded="false" aria-controls="more2" data-t="fiche.more"></button>
+  </section>
+  <div id="more2" class="gone">
+    <section class="card">
+      <p data-t="fiche.format.0"></p>
+    <p data-t="fiche.format.1"></p>
+    <p data-t="fiche.format.2"></p>
+      <div id="mdBox">
+        <pre class="srcline" id="markdown"></pre>
+        <button class="btn" data-copy="markdown" data-t="fiche.copy"></button>
+      <p class="tipmsg" aria-live="polite"></p>
+      </div>
+      <p id="first" data-t="fiche.first"></p>
+    </section>
+    <button class="btn quiet" data-close data-t="common.close"></button>
+  </div>
+  <section class="card nextc">
+    <p class="ask" data-t="fiche.end"></p>
+    <a class="btn" href="#relecture" data-t="common.nextDisc"></a>
+  </section>
+</div>
+
+<div class="page" id="p-relecture">
+  <div class="kicker" data-k="3"></div><h1 data-title="relecture"></h1>
+  <section class="card" id="discover3">
+    <span class="step" data-t="common.disc"></span>
+    <div class="srcline" id="source">
+      <small><span data-t="relecture.source"></span> · <span data-t="common.example"></span></small>
+      <b data-t="relecture.notice"></b>
+      <div id="notice"></div>
+    </div>
+    <div id="cIntro">
+      <p class="sprompt" data-t="relecture.request"></p>
+      <div class="sanswer"><small data-t="relecture.draft"></small><span data-t="relecture.text"></span></div>
+      <p class="verdict" data-t="relecture.open"></p>
+      <button type="button" class="btn" id="critique" data-t="relecture.begin"></button>
+    </div>
+    <div id="judge" hidden>
+      <div class="sanswer" id="criticism"><small id="critNumber"></small><span id="claim"></span></div>
+      <div class="seg" id="decide" role="group" aria-labelledby="claim"></div>
+      <div aria-live="polite" aria-atomic="true"><div class="fb" id="judgeFb"></div></div>
+      <button type="button" class="btn" id="cNext" data-t="common.next"></button>
+    </div>
+    <div id="cFinal" hidden>
+      <h2 data-t="relecture.result"></h2>
+      <div class="sanswer" id="corrected"></div>
+      <p class="verdict" id="assessment"></p>
+      <p class="ask" data-t="relecture.recap"></p>
+    </div>
+    <p class="note caption"><span class="badge illu" data-t="common.illu"></span> <span data-t="common.illustrated"></span></p>
+    <button type="button" class="btn quiet" id="cAgain" data-t="common.again"></button>
+  </section>
+  <section class="card">
+    <span class="step why" data-t="common.why"></span>
+    <h2 data-t="relecture.whyTitle"></h2>
+    <p data-t="relecture.why.0"></p>
+    <p data-t="relecture.why.1"></p>
+    <p><strong data-t="relecture.role.0"></strong> <span data-t="relecture.role.1"></span></p>
+    <p><strong data-t="relecture.model.0"></strong> <span data-t="relecture.model.1"></span></p>
+    <p class="verdict" data-t="relecture.evidence"></p>
+  </section>
+  <section class="card tip" data-sec="astuce" id="tip3">
+    <span class="step tipstep" data-t="common.use"></span>
+    <p class="tiphead" id="try3"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8v.5h6V16c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z" fill="currentColor"/><rect x="9" y="17.6" width="6" height="1.8" rx=".9" fill="currentColor"/><rect x="10" y="20.2" width="4" height="1.6" rx=".8" fill="currentColor"/></svg><span data-t="tip.head"></span></p>
+    <div id="prompt-review" class="prompt">
+      <h2 data-t="tip.review.title"></h2>
+      <p data-t="tip.intro"></p>
+    <p class="sprompt tipreq" id="copy-review" data-t="tip.review.request"></p>
+    <button class="btn" data-copy="copy-review" data-t="tip.copy"></button>
+    <p class="tipmsg" aria-live="polite"></p>
+    <p class="tipafter" data-t="tip.review.after"></p>
+    </div>
+  </section>
+  <section class="card when">
+    <span class="step" data-t="common.when"></span>
+    <p><strong data-t="relecture.when.yes.0"></strong> <span data-t="relecture.when.yes.1"></span></p>
+    <p><strong data-t="relecture.when.no.0"></strong> <span data-t="relecture.when.no.1"></span></p>
+    <p data-t="relecture.when.extra"></p>
+  </section>
+  <section class="card more">
+    <span class="step deeper" data-t="common.deeper"></span>
+    <button class="btn quiet morebtn" aria-expanded="false" aria-controls="more3" data-t="relecture.more"></button>
+  </section>
+  <div id="more3" class="gone">
+    <section class="card tip">
+    <p class="tiphead"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8v.5h6V16c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z" fill="currentColor"/><rect x="9" y="17.6" width="6" height="1.8" rx=".9" fill="currentColor"/><rect x="10" y="20.2" width="4" height="1.6" rx=".8" fill="currentColor"/></svg><span data-t="tip.head"></span></p>
+    <div id="prompt-apply" class="prompt">
+      <h2 data-t="tip.apply.title"></h2>
+    <p class="sprompt tipreq" id="copy-apply" data-t="tip.apply.request"></p>
+    <button class="btn" data-copy="copy-apply" data-t="tip.copy"></button>
+    <p class="tipmsg" aria-live="polite"></p>
+    </div>
+    </section>
+    <section class="card">
+      <h2 data-t="relecture.important"></h2>
+      <p data-t="relecture.independent"></p>
+      <h2 data-t="relecture.science"></h2>
+      <span class="note" data-t="common.example"></span>
+      <p data-t="relecture.study"></p>
+      <p data-t="relecture.inspect"></p>
+    </section>
+    <button class="btn quiet" data-close data-t="common.close"></button>
+  </div>
+  <section class="card nextc">
+    <p class="ask" data-t="relecture.end"></p>
+    <a class="btn" href="#quand" data-t="titles.quand"></a>
+  </section>
+</div>
+
+<div class="page" id="p-quand">
+  <h1 data-title="quand"></h1>
+  <p class="hook" data-t="quand.lead"></p>
+  <ul class="use" id="effort"></ul>
+  <section class="card tip" id="tipAll">
+    <p class="tiphead"><svg class="bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8v.5h6V16c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z" fill="currentColor"/><rect x="9" y="17.6" width="6" height="1.8" rx=".9" fill="currentColor"/><rect x="10" y="20.2" width="4" height="1.6" rx=".8" fill="currentColor"/></svg><span data-t="tip.hAll"></span></p>
+    <ol class="tips" id="tips"></ol>
+  </section>
+  <section class="card" id="outing">
+    <h2 data-t="quand.situation"></h2>
+    <p data-t="quand.example"></p>
+    <p class="verdict" data-t="quand.questions"></p>
+    <button class="btn quiet morebtn" aria-expanded="false" aria-controls="reasoning" data-t="quand.feedback"></button>
+    <div class="gone" id="reasoning">
+      <div id="consider"></div>
+      <button class="btn quiet" data-close data-t="common.close"></button>
+    </div>
+  </section>
+  <section class="card nextc"><p class="ask" data-t="quand.payoff"></p></section>
+  <p class="further"><span data-t="common.further"></span> <a href="https://jfbaijot.github.io/ouvrons-la-machine/" target="_blank" rel="noopener noreferrer" data-t="common.other"></a></p>
+</div>
+<div class="pager"><a id="prev" href="#"><small data-t="common.prev"></small><span id="prevT"></span></a><a id="next" class="next" href="#"><small data-t="common.next"></small><span id="nextT"></span></a></div>
+</main>
+<footer class="site"><b data-t="common.author"></b><br><span data-t="common.foot"></span></footer>
+<script src="js/langues.js?v=0.1.3"></script>
+<script src="js/strings.fr.js?v=0.1.3"></script>
+<script src="js/site.js?v=0.1.3"></script>
+</body>
+</html>
