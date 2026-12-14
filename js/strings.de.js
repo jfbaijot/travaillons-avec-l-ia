@@ -3,15 +3,16 @@ window.STR = window.STR || {};
 window.STR.de = {
   lang:"de", name:"Deutsch",
   brand:["Arbeiten wir","mit KI!"],
-  nav:["Start","Ihre Regeln","Ihre Übersicht","Gegenlesen","Wie viel Aufwand?"],
-  navNum:["","1","2","3",""],
-  routes:["accueil","regles","fiche","relecture","quand"],
+  nav:["Start","Ihre Regeln","Ihre Übersicht","Gegenlesen","Wie viel Aufwand?","Weitere Ideen"],
+  navNum:["","1","2","3","",""],
+  routes:["accueil","regles","fiche","relecture","quand","plus"],
   titles:{
     accueil:"Arbeiten wir mit KI!",
     regles:"Sie haben schon eigene Regeln",
     fiche:"Nehmen Sie das Wichtigste aus Ihrem Projekt mit",
     relecture:"Auch beim Gegenlesen passieren Fehler",
-    quand:"Wann lohnt sich welcher Aufwand?"
+    quand:"Wann lohnt sich welcher Aufwand?",
+    plus:"Weitere Ideen"
   },
   common:{
     kDisc:n=>"Entdeckung "+n,
@@ -37,7 +38,7 @@ window.STR.de = {
       ["3","Fragen Sie sich, ob die Antwort wirklich stimmt?","relecture"]
     ],
     pThree:"Zu jeder Frage gibt es eine Methode, die Sie noch heute ausprobieren können.",
-    end:"Sie brauchen nicht für jede Frage alle drei Methoden. Die letzte Seite hilft Ihnen bei der Auswahl."
+    end:"Sie brauchen nicht für jede Frage alle drei Methoden. Die Seite „Wie viel Aufwand?“ hilft Ihnen bei der Auswahl."
   },
   tip:{
     head:"Gleich ausprobieren!", copy:"Anfrage kopieren",
@@ -250,5 +251,282 @@ window.STR.de = {
       ["Gegenlesen lassen?","Wenn jemand wegen eines falschen Datums den Ausflug verpassen könnte, kann sich das Gegenlesen lohnen. Prüfen Sie den Termin anhand der ursprünglichen Bestätigung. Können Sie die Einladung leicht selbst prüfen, brauchen Sie dafür nicht unbedingt eine zweite KI."]
     ],
     payoff:"Bereiten Sie die Zusammenarbeit vor, nicht nur die nächste Frage. Behalten Sie Ihr Projekt in der Hand. Lassen Sie gegenlesen, wenn es darauf ankommt."
+  },
+  plus: {
+    "kicker": "Freiwillig · zum Erkunden",
+    "intro": "Suchen Sie neue Ideen für die Arbeit mit KI? Entdecken Sie, wie Ihnen kurze Anweisungen und Dokumente bei Ihren eigenen Aufgaben helfen können. Wählen Sie aus, was Sie interessiert.",
+    "sections": [
+      {
+        "id": "saviez",
+        "title": "Schon gewusst?",
+        "sub": "Kurze Anweisungen können verändern, wie Sie mit KI arbeiten."
+      },
+      {
+        "id": "projet",
+        "title": "Ein Projekt, das mit Ihnen wächst",
+        "sub": "Wie aus wenigen Regeln im Laufe mehrerer Gespräche Anweisungen werden, die zu Ihnen passen."
+      },
+      {
+        "id": "idees",
+        "title": "Und Sie? Wofür würden Sie KI nutzen?",
+        "sub": "Lassen Sie sich von Beispielen aus Alltag und Beruf auf eigene Ideen bringen."
+      }
+    ],
+    "end": "Sie müssen nicht vom ersten Tag an alles einplanen. Beginnen Sie mit dem, was Ihnen jetzt hilft. Ergänzen Sie Ihre Anweisungen und Unterlagen, wenn sich neue Aufgaben ergeben.",
+    "copy": {
+      "message": {
+        "label": "Nachricht kopieren",
+        "copied": "Nachricht kopiert. Fügen Sie sie als Entwurf in WhatsApp ein.",
+        "copyFail": "Kopieren ist hier nicht möglich. Markieren Sie die Nachricht, um sie von Hand zu kopieren."
+      },
+      "instruction": {
+        "label": "Zum Ausprobieren kopieren",
+        "copied": "Anweisung kopiert. Fügen Sie sie in Ihre Projektanweisungen oder in den Chat mit Ihrem Assistenten ein.",
+        "copyFail": "Kopieren ist hier nicht möglich. Markieren Sie die Anweisung, um sie von Hand zu kopieren."
+      },
+      "complete": {
+        "label": "Zum Ausprobieren kopieren",
+        "copied": "Anweisungen kopiert. Passen Sie sie an, bevor Sie sie in Ihrem Projekt verwenden.",
+        "copyFail": "Kopieren ist hier nicht möglich. Markieren Sie den Text, um ihn von Hand zu kopieren."
+      }
+    },
+    "whatsapp": {
+      "title": "Eine fertige Nachricht für WhatsApp",
+      "intro": "Nutzen Sie WhatsApp? Sie können Ihren Assistenten bitten, eine Nachricht gleich passend für WhatsApp zu formatieren.",
+      "keep": "Eine Anweisung für Ihr Projekt",
+      "instruction": "Wenn du eine Nachricht für WhatsApp vorbereitest, verwende die Formatierungszeichen von WhatsApp. Setze vor und hinter fett gedruckten Text je ein Sternchen und vor und hinter kursiven Text je einen Unterstrich. Gib die vollständige Nachricht als reinen Text in einem Codeblock aus, damit diese Zeichen und die Zeilenumbrüche beim Kopieren erhalten bleiben. Füge in diesem Block keine Kommentare hinzu.",
+      "why": "Warum ein Codeblock? Je nach Anwendung erscheint der Text gleich fett oder kursiv. Wenn Sie den angezeigten Text kopieren, können dabei die Zeichen verloren gehen, die WhatsApp für die Formatierung braucht.",
+      "known": "In Ihrem Projekt ist der Termin bereits bestätigt. Er findet am Dienstag, dem 12., um 9 Uhr statt.",
+      "literal": "Text zum Kopieren",
+      "date": "Dienstag, dem 12., um 9 Uhr",
+      "sign": "Vielen Dank und bis bald!",
+      "expected": "So sollte die Nachricht in WhatsApp aussehen",
+      "action": "Kopieren Sie die Nachricht und fügen Sie sie als Entwurf in WhatsApp ein. Sie sehen das Ergebnis, ohne etwas zu verschicken.",
+      "payoff": "Sie können also angeben, was der Assistent schreiben soll, wo Sie seine Antwort verwenden und in welcher Form Sie sie brauchen.",
+      "limit": "Diese Anweisung gehört zu den Informationen, die dem Assistenten zur Berechnung seiner Antwort vorliegen. Sie garantiert nicht, dass es jedes Mal klappt. Lesen Sie die Nachricht vor dem Abschicken noch einmal durch.",
+      "link": "Zur ersten Entdeckung"
+    },
+    "bitsTitle": "Weitere kurze Anweisungen",
+    "bitsIntro": "Oft genügen schon ein oder zwei Sätze. Öffnen Sie die Beispiele, die Sie neugierig machen.",
+    "change": "Was sich dadurch ändert",
+    "bits": [
+      {
+        "id": "BIT-02",
+        "title": "Eine Frage nach der anderen",
+        "instruction": "Wenn dir Informationen fehlen, stell mir die nötigen Fragen einzeln. Warte jeweils meine Antwort ab.",
+        "why": "Sie müssen nicht im Voraus wissen, welche Angaben nötig sind. Der Assistent hilft Ihnen, die Informationen zusammenzutragen, ohne Sie mit Fragen zu überhäufen."
+      },
+      {
+        "id": "BIT-03",
+        "title": "Fang nicht ganz von vorn an",
+        "instruction": "Wenn ich um eine Korrektur bitte, ändere nur das Nötige. Lass den Rest stehen und sag mir, was du geändert hast.",
+        "why": "So sinkt das Risiko, dass der Assistent auch Passagen umschreibt, mit denen Sie zufrieden waren. Wenn es darauf ankommt, prüfen Sie trotzdem, ob der Rest unverändert geblieben ist."
+      },
+      {
+        "id": "BIT-07",
+        "title": "Ihre eigenen Kürzel",
+        "instruction": "Wenn ich /RECAP schreibe, stelle anhand der Informationen, die dir vorliegen, die bestätigten Entscheidungen, die offenen Fragen und den nächsten Schritt zusammen.",
+        "why": "Für eine häufige Bitte können Sie selbst ein Kürzel wählen. Es ist kein eingebauter Befehl. Der Assistent versteht das Kürzel nur, wenn ihm auch Ihre Definition vorliegt."
+      },
+      {
+        "id": "BIT-08",
+        "title": "Erklär mir, warum",
+        "instruction": "Wenn du mir einen Arbeitsschritt vorschlägst, erkläre mir auch, warum er nötig ist und wie ich prüfen kann, ob er gelungen ist.",
+        "why": "Sie erfahren, wozu jeder einzelne Schritt dient, und lernen mehr als nur die Reihenfolge der Klicks."
+      },
+      {
+        "id": "BIT-09",
+        "title": "Stimm mir nicht immer zu",
+        "instruction": "Hat mein Vorschlag eine Schwachstelle, dann erkläre sie mir. Unterscheide begründete Einwände von persönlichen Vorlieben. Versuch nicht, mir recht zu geben.",
+        "why": "Der Assistent setzt sich kritischer mit Ihrem Vorschlag auseinander. Ein Einwand allein beweist aber noch nichts. Entscheidend ist die Quelle.",
+        "link": {
+          "href": "#relecture",
+          "text": "Zur dritten Entdeckung"
+        }
+      }
+    ],
+    "project": {
+      "title": "Meine Wohnung",
+      "intro": "Sie wissen noch nicht, welche Anweisungen Sie Ihrem Assistenten geben sollen? Sie müssen nicht alles im Voraus planen. Sehen Sie, wie sich ein Projekt rund um die eigene Wohnung von Gespräch zu Gespräch entwickeln kann.",
+      "origin": "Die Anregung stammt aus einem realen Projekt. Die drei Etappen zeigen eine mögliche Entwicklung.",
+      "added": "Neu",
+      "stages": [
+        {
+          "id": "LOG-01",
+          "label": "Am Anfang",
+          "situation": "Sie wünschen sich Hilfe beim Schreiben an Ihren Vermieter und bei kleineren Problemen in Ihrer Wohnung. Anfangs fallen Ihnen nur wenige nützliche Regeln ein.",
+          "key": "Ein paar Anweisungen reichen für den Anfang.",
+          "rest": ""
+        },
+        {
+          "id": "LOG-02",
+          "label": "Nach einigen Gesprächen",
+          "situation": "Mit der Zeit fällt Ihnen auf, dass der Assistent manchmal die Sprache Ihrer Nachrichten wechselt, eine Vermutung über eine Störung als Gewissheit darstellt oder auf einen kurzen Entwurf antwortet, statt ihn zu korrigieren. Sie legen fest, was künftig gelten soll.",
+          "key": "Aus Ihren Korrekturen können dauerhafte Regeln werden.",
+          "rest": "Behalten Sie, was Sie wieder brauchen werden. Lassen Sie Einzelheiten weg, die nur ein einziges Mal wichtig waren.",
+          "link": {
+            "href": "#regles-astuce",
+            "text": "Zu den Tipps der ersten Entdeckung"
+          }
+        },
+        {
+          "id": "LOG-03",
+          "label": "Später",
+          "situation": "Sie bereiten häufig Nachrichten für WhatsApp vor. Nach mehreren Gesprächen möchten Sie außerdem den Überblick über bestätigte Termine und den Stand der Reparaturen behalten.",
+          "key": "Ihr Projekt wächst mit Ihnen.",
+          "rest": "Am Anfang stehen wenige Regeln. Nach und nach kommen passendere Anweisungen und die Unterlagen hinzu, die Sie zum Weiterarbeiten brauchen. Sie entscheiden, was sich aufzubewahren lohnt.",
+          "brief": true
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "stage": "LOG-01",
+          "text": "Hilf mir bei technischen Fragen zu meiner Wohnung und beim Austausch mit meinem Vermieter."
+        },
+        {
+          "id": "R2",
+          "stage": "LOG-01",
+          "text": "Fass dich kurz und behalte meinen Schreibstil bei."
+        },
+        {
+          "id": "R3",
+          "stage": "LOG-01",
+          "text": "Ändere niemals die Fakten."
+        },
+        {
+          "id": "R4",
+          "stage": "LOG-02",
+          "text": "Schreib meine Nachrichten in der Sprache, die ich üblicherweise verwende."
+        },
+        {
+          "id": "R5",
+          "stage": "LOG-02",
+          "text": "Unterscheide mögliche Ursachen, wahrscheinliche Ursachen und bestätigte Mängel."
+        },
+        {
+          "id": "R6",
+          "stage": "LOG-02",
+          "text": "Wenn ich dir eine kurze Nachricht ohne weitere Angaben schicke, schlage mir eine sprachlich korrigierte Fassung vor."
+        },
+        {
+          "id": "R7",
+          "stage": "LOG-03",
+          "text": "Gib für WhatsApp die ganze Nachricht als reinen Text in einem Codeblock aus, mit Formatierungszeichen und Zeilenumbrüchen."
+        },
+        {
+          "id": "R8",
+          "stage": "LOG-03",
+          "text": "Berücksichtige frühere Reparaturen und bestätigte Entscheidungen, die in der Projektübersicht und den bereitgestellten Unterlagen stehen."
+        }
+      ],
+      "distinction": "Der Termin am Dienstag steht in der Projektübersicht und nicht in den Anweisungen. Er ist eine aktuelle Tatsache und keine Regel.",
+      "more": "Ein ausführlicheres Beispiel für Projektanweisungen ansehen",
+      "complete": "# Meine Wohnung\n\n## Themen und Aufgaben\n- Hilf mir bei technischen und organisatorischen Fragen zu meiner Wohnung, zur Instandhaltung, zu Reparaturen und zum Austausch mit meinem Vermieter.\n- Berücksichtige den aktuellen Stand des Projekts sowie die einschlägigen Unterlagen, Fotos und Informationen, die dir vorliegen.\n\n## Technische Fragen\n- Unterscheide bestätigte Mängel, wahrscheinliche Ursachen und mögliche Ursachen.\n- Stell eine Vermutung nicht als gesicherte Diagnose dar. Erfinde keine fehlenden Angaben.\n- Sag mir, was ich selbst mit einfachen Mitteln prüfen kann und für welche Arbeiten ich eine Fachkraft brauche.\n- Bleibt eine Frage offen, erkläre, welche Information oder welches Dokument uns weiterhelfen würde.\n\n## Nachrichten an den Vermieter\n- Schreib meine Nachrichten an den Vermieter in der Regel auf Luxemburgisch, sofern ich nichts anderes angebe.\n- Behalte meinen natürlichen, freundlichen und direkten Stil bei. Mach aus meinen Nachrichten keine förmlichen Briefe.\n- Korrigiere sprachliche Fehler und formuliere klarer, aber ändere niemals die Fakten. Das gilt auch für Daten, Verweise und technische Einzelheiten.\n- Schicke ich dir nur einen kurzen Entwurf ohne weitere Angaben, gehe in der Regel davon aus, dass ich eine sprachliche Korrektur wünsche.\n\n## Direkt verwendbares Ergebnis\n- Gib für WhatsApp die vollständige Nachricht als reinen Text in einem Codeblock aus. Verwende die passenden Formatierungszeichen und behalte die Zeilenumbrüche bei.\n- Trenne etwaige Erklärungen von der fertigen Nachricht, die ich verschicken möchte.",
+      "notes": withBrief => [
+        withBrief ? "Diese Anweisungen und die Projektübersicht gehören zu den Informationen, die der Assistent erhält. Die beim Training erlernten Werte ändern sich dadurch nicht. Der Assistent wird nicht neu trainiert."
+                  : "Diese Anweisungen gehören zu den Informationen, die der Assistent erhält. Die beim Training erlernten Werte ändern sich dadurch nicht. Der Assistent wird nicht neu trainiert.",
+        "Dieses anonymisierte Beispiel ist einem realen Projekt nachempfunden. Es zeigt, was aus einem Projekt werden kann. Sie brauchen diese Vorlage weder zu übernehmen noch mit so vielen Anweisungen anzufangen."
+      ]
+    },
+    "galleryIntro": "Hier finden Sie Beispiele für Regeln, die Sie einem Assistenten geben können, wenn Sie regelmäßig mit ihm an einem Thema arbeiten. Wählen Sie eine Tätigkeit, die Sie interessiert. Welche Anweisungen wären für Sie hilfreich?",
+    "shows": "Was das Beispiel zeigt",
+    "caution": "Wichtig",
+    "adapt": "Zum Anpassen",
+    "activities": [
+      {
+        "id": "P02",
+        "title": "Meine Reisen",
+        "instruction": "Bevorzuge öffentliche Verkehrsmittel und kulturelle Entdeckungen. Plane die Tage nicht zu voll. Berücksichtige die Zeit, die ich tatsächlich für die Wege brauche. Unterscheide geprüfte Fahrzeiten und Preise von Schätzungen.",
+        "why": "Sie brauchen Ihre Vorlieben und Auswahlkriterien nicht bei jeder Reise zu wiederholen. Sie halten sie im Projekt fest und passen sie bei Bedarf an. Ersetzen Sie die Angaben im Beispiel durch Ihre eigenen.",
+        "extra": {
+          "kind": "caution",
+          "text": "Prüfen Sie Fahrpläne, Preise und Öffnungszeiten für jede Reise erneut."
+        }
+      },
+      {
+        "id": "P05",
+        "title": "Meine Behördenpost",
+        "instruction": "Erkläre zuerst, was der Absender von mir erwartet. Nenne die Fristen und die nötigen Schritte. Zitiere die Stellen im Schreiben, auf die du deine Auslegung stützt. Weise auf fehlende Angaben hin.",
+        "why": "Damit geben Sie dem Assistenten vor, worauf er bei jedem Schreiben achten soll. Das geht über eine einfache Zusammenfassung hinaus.",
+        "extra": {
+          "kind": "caution",
+          "text": "Prüfen Sie Fristen und Verpflichtungen immer im Schreiben selbst."
+        }
+      },
+      {
+        "id": "P08",
+        "title": "Mein Computer",
+        "instruction": "Erkläre mir immer nur einen Schritt. Warte auf meine Bestätigung, dass es geklappt hat, bevor du weitermachst. Erkläre mir alles auf Deutsch, aber lass die Menünamen so stehen, wie sie in meiner englischsprachigen Software erscheinen.",
+        "why": "Sie bestimmen das Tempo. Die Menünamen stimmen mit dem überein, was Sie auf dem Bildschirm sehen.",
+        "extra": {
+          "kind": "adapt",
+          "text": "Wählen Sie Ihre Erklärungssprache und die Sprache Ihrer Software."
+        }
+      },
+      {
+        "id": "P07",
+        "title": "Meine Fremdsprachen",
+        "instruction": "Wenn ich mich auf Französisch ausdrücke, geh zuerst auf den Inhalt meiner Nachricht ein. Korrigiere anschließend meine wichtigsten Fehler und erkläre sie. Erkenne anhand der Gespräche, die dir vorliegen, womit ich immer wieder Schwierigkeiten habe, und schlage passende Übungen vor.",
+        "why": "Sie legen fest, wie Sie lernen möchten. Zuerst kommt das Gespräch, danach die Korrektur.",
+        "extra": {
+          "kind": "adapt",
+          "text": "Wählen Sie die Sprache und die Häufigkeit der Korrekturen passend zu Ihren Lernzielen."
+        }
+      },
+      {
+        "id": "P12",
+        "title": "Mein Familienarchiv",
+        "instruction": "Wenn ich dir einen alten handgeschriebenen Brief schicke, schreibe ihn ab und behalte die damalige Rechtschreibung bei. Kennzeichne unleserliche Wörter. Wenn ich eine Fassung in heutiger Rechtschreibung wünsche, gib sie getrennt von der originalgetreuen Abschrift aus.",
+        "why": "Die originalgetreue Abschrift und die modernisierte Fassung bleiben getrennt. Unsichere Stellen bleiben erkennbar."
+      },
+      {
+        "id": "P13",
+        "title": "Kostenvoranschläge vergleichen",
+        "instruction": "Vergleiche bei allen Kostenvoranschlägen dieselben Punkte. Nenne die enthaltenen Leistungen, den Gesamtpreis einschließlich Mehrwertsteuer, die Garantien und die Fristen. Unterscheide eine nicht enthaltene Leistung von einer Leistung, für die kein Preis angegeben ist.",
+        "why": "Für jeden Kostenvoranschlag gelten dieselben Kriterien. Wo eine Angabe fehlt, bleibt das ausdrücklich vermerkt."
+      },
+      {
+        "id": "P15",
+        "title": "Meine wissenschaftliche Arbeit",
+        "instruction": "Unterscheide bei jeder Veröffentlichung, die du untersuchst, zwischen Methoden, Messergebnissen, deren Interpretation und den Grenzen der Studie. Erfinde keine Quellenangaben. Stell eine Hypothese nicht als erwiesenes Ergebnis dar.",
+        "why": "Sie legen einmal fest, wie genau der Assistent unterscheiden soll, was gemessen wurde, was Interpretation ist und was eine Hypothese bleibt. Diese Anforderungen können Sie weiter präzisieren.",
+        "extra": {
+          "kind": "caution",
+          "text": "Die Originalveröffentlichungen bleiben unverzichtbar."
+        }
+      },
+      {
+        "id": "P06",
+        "title": "Mein Verein",
+        "instruction": "Trenne in den Protokollen gefasste Beschlüsse, Vorschläge und offene Fragen. Nenne für jede beschlossene Aufgabe die zuständige Person und die Frist, soweit bekannt.",
+        "why": "Ihre Bitte kann kurz sein, weil die nötigen Regeln und Informationen bereits an anderer Stelle stehen. Was in den Unterlagen und den vereinbarten Anweisungen steht, brauchen Sie nicht zu wiederholen.",
+        "extra": {
+          "kind": "caution",
+          "text": "Dem Assistenten stehen nur die Unterlagen zur Verfügung, die er tatsächlich erhält."
+        },
+        "combination": {
+            "instructions": "Die Projektanweisungen",
+          "intro": "Hier gehört mehr dazu als eine einzelne Anweisung. Schauen Sie sich an, was dem Assistenten alles vorliegt.",
+          "already": "Schon im Projekt",
+          "documents": [
+            {
+              "label": "Ein von Ihnen genehmigtes Musterprotokoll.",
+              "detail": "Es zeigt, wie das neue Protokoll aussehen soll."
+            },
+            {
+              "label": "Die Projektübersicht.",
+              "link": "Projektübersicht",
+              "detail": "Sie enthält die gefassten Beschlüsse und die laufenden Aufgaben mit den zugehörigen Quellen."
+            }
+          ],
+          "today": "Heute hinzugefügt",
+          "notes": "Ihre Notizen von der letzten Sitzung.",
+          "request": "Ihre Anfrage: „Erstelle aus diesen Notizen das Protokoll unserer letzten Sitzung.“"
+        }
+      }
+    ],
+    "returnTo": "Wie sich das Projekt „Meine Wohnung“ entwickelt, sehen Sie weiter oben unter",
+    "question": "Diese Beispiele sind Anregungen. Sie brauchen sie nicht wörtlich zu übernehmen. Denken Sie an eine Ihrer eigenen Aufgaben. Welche Regeln, welche Unterlagen oder welche Form des Ergebnisses würden Ihnen dabei helfen?"
   }
 };

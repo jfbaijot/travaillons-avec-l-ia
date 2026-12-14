@@ -3,15 +3,16 @@ window.STR = window.STR || {};
 window.STR.en = {
   lang:"en", name:"English",
   brand:["Let’s work","with AI!"],
-  nav:["Home","Your rules","Your brief","Review","How much effort?"],
-  navNum:["","1","2","3",""],
-  routes:["accueil","regles","fiche","relecture","quand"],
+  nav:["Home","Your rules","Your brief","Review","How much effort?","Explore further"],
+  navNum:["","1","2","3","",""],
+  routes:["accueil","regles","fiche","relecture","quand","plus"],
   titles:{
     accueil:"Let’s work with AI!",
     regles:"You already have rules",
     fiche:"Take the essentials of your project with you",
     relecture:"A reviewer can be wrong too",
-    quand:"How much effort does the task call for?"
+    quand:"How much effort does the task call for?",
+    plus:"Explore further"
   },
   common:{
     kDisc:n=>"Discovery "+n,
@@ -37,7 +38,7 @@ window.STR.en = {
       ["3","Do you wonder whether the answer is actually right?","relecture"]
     ],
     pThree:"Each discovery gives you a method you can try today.",
-    end:"You won’t need all three methods for every question. The last page helps you choose."
+    end:"You won’t need all three methods for every question. The “How much effort?” page helps you choose."
   },
   tip:{
     head:"Try it now!", copy:"Copy the request",
@@ -248,5 +249,282 @@ window.STR.en = {
       ["Should you ask for a review?","If a wrong date could make someone miss the outing, a review may be worthwhile. Check the date against the original confirmation. If you can easily check the invitation yourself, you don’t necessarily need a second assistant."]
     ],
     payoff:"Prepare what the assistant will need for the work, not just your next question. Stay in control of your project. Ask for a review when it matters."
+  },
+  plus: {
+    "kicker": "Optional · explore in any order",
+    "intro": "Looking for new ways to work with AI? See how short instructions and documents can help with your own activities. Choose whatever interests you.",
+    "sections": [
+      {
+        "id": "saviez",
+        "title": "Did you know?",
+        "sub": "A few short instructions can change how you work with AI."
+      },
+      {
+        "id": "projet",
+        "title": "A project that grows with you",
+        "sub": "See how a few rules develop over several conversations into instructions that suit your needs."
+      },
+      {
+        "id": "idees",
+        "title": "What would you use it for?",
+        "sub": "Explore examples of personal and work projects to get ideas of your own."
+      }
+    ],
+    "end": "You don’t have to plan everything on day one. Start with what’s useful to you, then add to your instructions and documents as your needs change.",
+    "copy": {
+      "message": {
+        "label": "Copy message",
+        "copied": "Message copied. Paste it into a WhatsApp draft.",
+        "copyFail": "Copying isn’t available here. Select the message and copy it manually."
+      },
+      "instruction": {
+        "label": "Copy to try it",
+        "copied": "Instruction copied. Paste it into your project instructions or into a chat with your assistant.",
+        "copyFail": "Copying isn’t available here. Select the instruction and copy it manually."
+      },
+      "complete": {
+        "label": "Copy to try it",
+        "copied": "Instructions copied. Adapt them before using them in your project.",
+        "copyFail": "Copying isn’t available here. Select the text and copy it manually."
+      }
+    },
+    "whatsapp": {
+      "title": "A message ready for WhatsApp",
+      "intro": "Do you use WhatsApp? You can ask your assistant to prepare a message with the formatting WhatsApp needs.",
+      "keep": "An instruction to keep in your project",
+      "instruction": "When you write a message for WhatsApp, use WhatsApp’s formatting characters. Put one asterisk on each side of bold text and one underscore on each side of italic text. Put the entire message in a code block as plain text so that the characters and line breaks are preserved when I copy it. Don’t include any comments in the block.",
+      "why": "Why use a code block? Some apps display bold and italic text straight away. If you copy the text as it appears on screen, you may lose the characters WhatsApp needs.",
+      "known": "Your project already includes the confirmed appointment for Tuesday the 12th at 9 am.",
+      "literal": "Text to copy",
+      "date": "Tuesday the 12th at 9 am",
+      "sign": "Thank you and see you soon!",
+      "expected": "How it should look in WhatsApp",
+      "action": "Copy the message and paste it into a WhatsApp draft. You’ll see the result without sending anything.",
+      "payoff": "You can tell the assistant what to write, where you’ll use its reply and what format you need.",
+      "limit": "This instruction is part of the information the assistant uses to calculate its reply. It doesn’t guarantee the result every time. Read the message through before you send it.",
+      "link": "See Discovery 1"
+    },
+    "bitsTitle": "More short instructions",
+    "bitsIntro": "A sentence or two is often enough. Open the ones you’re curious about.",
+    "change": "What changes",
+    "bits": [
+      {
+        "id": "BIT-02",
+        "title": "One question at a time",
+        "instruction": "If you need more information, ask me one question at a time and wait for my answer before asking the next one.",
+        "why": "You don’t have to guess in advance what details to give. The assistant helps you gather the information you need without overwhelming you with questions."
+      },
+      {
+        "id": "BIT-03",
+        "title": "Don’t start over",
+        "instruction": "When I ask for a correction, change only what’s necessary. Leave the rest as it is and tell me what you changed.",
+        "why": "The assistant is less likely to rewrite parts you were happy with. When it matters, check that the rest is still intact."
+      },
+      {
+        "id": "BIT-07",
+        "title": "Your own shortcuts",
+        "instruction": "When I type /RECAP, use the information available to you to list the confirmed decisions, the open questions and the next step.",
+        "why": "You can give a request you make often a short name of your own. It isn’t a built-in command. The assistant can understand it only if it has access to your definition."
+      },
+      {
+        "id": "BIT-08",
+        "title": "Tell me why",
+        "instruction": "When you suggest a step, also explain why it’s needed and how I can check that it worked.",
+        "why": "You learn what each step is for as well as where to click."
+      },
+      {
+        "id": "BIT-09",
+        "title": "Don’t always agree with me",
+        "instruction": "If there’s a weakness in my proposal, explain it. Distinguish well-founded objections from personal preferences. Don’t try to prove me right.",
+        "why": "You get a more critical response. An objection on its own still proves nothing. Check it against the source to decide.",
+        "link": {
+          "href": "#relecture",
+          "text": "See Discovery 3"
+        }
+      }
+    ],
+    "project": {
+      "title": "My home",
+      "intro": "Unsure what instructions to give your assistant? You don’t need to plan everything in advance. See how a project about your home can develop over a series of conversations.",
+      "origin": "Inspired by a real project. The three stages show one way it could develop.",
+      "added": "New",
+      "stages": [
+        {
+          "id": "LOG-01",
+          "label": "At the start",
+          "situation": "You want help writing to your landlord and dealing with small problems at home. At first, you can think of just a few useful rules.",
+          "key": "A few instructions are enough to get started.",
+          "rest": ""
+        },
+        {
+          "id": "LOG-02",
+          "label": "After a few exchanges",
+          "situation": "As you work together, you notice that the assistant sometimes switches the language of your messages, presents a possible explanation for a fault as a certainty or replies to a short draft instead of correcting it. You spell out what should apply from now on.",
+          "key": "Your corrections can become lasting rules.",
+          "rest": "Keep the ones you’ll use again. Leave out details that only mattered once.",
+          "link": {
+            "href": "#regles-astuce",
+            "text": "See the tips in Discovery 1"
+          }
+        },
+        {
+          "id": "LOG-03",
+          "label": "Later on",
+          "situation": "You often prepare messages for WhatsApp. After several conversations, you also want to keep track of confirmed appointments and how repairs are progressing.",
+          "key": "Your project grows with you.",
+          "rest": "You start with a few rules. Over time, you develop instructions that suit you better and gather the documents you need to carry on. You decide what’s worth keeping.",
+          "brief": true
+        }
+      ],
+      "rules": [
+        {
+          "id": "R1",
+          "stage": "LOG-01",
+          "text": "Help me with technical questions about my home and with messages to and from my landlord."
+        },
+        {
+          "id": "R2",
+          "stage": "LOG-01",
+          "text": "Keep it short and keep my writing style."
+        },
+        {
+          "id": "R3",
+          "stage": "LOG-01",
+          "text": "Never change the facts."
+        },
+        {
+          "id": "R4",
+          "stage": "LOG-02",
+          "text": "Write my messages in the language I usually use."
+        },
+        {
+          "id": "R5",
+          "stage": "LOG-02",
+          "text": "Distinguish possible causes, probable causes and confirmed faults."
+        },
+        {
+          "id": "R6",
+          "stage": "LOG-02",
+          "text": "If I send you a short message with no further instructions, suggest a version with the language corrected."
+        },
+        {
+          "id": "R7",
+          "stage": "LOG-03",
+          "text": "For WhatsApp, put the entire message in a code block as plain text, including the formatting characters and line breaks."
+        },
+        {
+          "id": "R8",
+          "stage": "LOG-03",
+          "text": "Take account of past repairs and confirmed decisions recorded in the project brief and the documents I’ve provided."
+        }
+      ],
+      "distinction": "Tuesday’s appointment belongs in the brief because it’s a current fact. The instructions are for rules that will apply again.",
+      "more": "See a fuller example of project instructions",
+      "complete": "# My home\n\n## Scope and tasks\n- Help me with the technical and practical aspects of looking after my home, organising repairs and communicating with my landlord.\n- Take into account the current state of the project and any relevant documents, photographs and information available to you.\n\n## Technical questions\n- Distinguish confirmed faults, probable causes and possible causes.\n- Don’t present a hypothesis as a confirmed diagnosis. Don’t make up missing information.\n- Tell me which simple checks I can do myself and which tasks need a professional.\n- If a question is still open, explain what information or document would help us make progress.\n\n## Messages to my landlord\n- Unless I say otherwise, use Luxembourgish for my messages to my landlord.\n- Keep my natural, friendly and direct style. Avoid turning my messages into formal letters.\n- Correct the language and make the wording clearer, but never change the facts, including dates, references and technical details.\n- If I send you just a short draft with no further instructions, generally assume I want you to correct the language.\n\n## Ready-to-use output\n- For WhatsApp, put the entire message in a code block as plain text, with the appropriate formatting characters and the line breaks preserved.\n- Keep any explanations separate from the final message I’ll send.",
+      "notes": withBrief => [
+        withBrief ? "These instructions and the project brief are part of the information supplied to the assistant. They don’t change the values it learned during training. There’s no retraining involved."
+                  : "These instructions are part of the information supplied to the assistant. They don’t change the values it learned during training. There’s no retraining involved.",
+        "This anonymised example is adapted from a real project. It shows what a project can grow into. You don’t have to follow it as a template or start with this much detail."
+      ]
+    },
+    "galleryIntro": "Here are some rules you can give an assistant when you work together regularly on a topic. Choose an activity that interests you. Which instructions would help you?",
+    "shows": "What this shows",
+    "caution": "Keep in mind",
+    "adapt": "Make it your own",
+    "activities": [
+      {
+        "id": "P02",
+        "title": "My travels",
+        "instruction": "Give priority to public transport and cultural visits. Avoid packing too much into each day. Allow enough time to get from place to place. Distinguish verified times and prices from estimates.",
+        "why": "You can put your preferences and the criteria you use to make choices in the project, then update them when they change. That saves repeating them for every trip. Replace the ones in this example with your own.",
+        "extra": {
+          "kind": "caution",
+          "text": "You still need to check timetables, prices and opening hours for each trip."
+        }
+      },
+      {
+        "id": "P05",
+        "title": "My official correspondence",
+        "instruction": "First explain what the sender expects me to do. Identify deadlines and the steps I need to take. Quote the passages in the letter that support your interpretation. Flag any missing information.",
+        "why": "You give the assistant a way to read each letter that goes beyond a simple summary.",
+        "extra": {
+          "kind": "caution",
+          "text": "Always check deadlines and obligations in the letter itself."
+        }
+      },
+      {
+        "id": "P08",
+        "title": "My computer",
+        "instruction": "Walk me through one step at a time. Wait for me to confirm that it worked before moving on. Explain in English, but keep the menu names exactly as they appear in my French-language software.",
+        "why": "You set the pace and the menu names match what you see on screen.",
+        "extra": {
+          "kind": "adapt",
+          "text": "Choose the language you want explanations in and the language your software uses."
+        }
+      },
+      {
+        "id": "P07",
+        "title": "Learning a language",
+        "instruction": "When I write in German, respond to what I’m saying first. Then correct my most important mistakes and explain them. Use the conversations available to you to spot recurring difficulties and suggest exercises that address them.",
+        "why": "You decide how you want to learn. The conversation comes first and the corrections follow.",
+        "extra": {
+          "kind": "adapt",
+          "text": "Choose the language and how often you want corrections to suit your learning goals."
+        }
+      },
+      {
+        "id": "P12",
+        "title": "My family archive",
+        "instruction": "When I send you an old handwritten letter, transcribe it with the original spelling. Mark any words you can’t read. If I ask for a modernised version, present it separately from the original transcription.",
+        "why": "The faithful transcription and the modernised version remain separate. You can still see where the reading is uncertain."
+      },
+      {
+        "id": "P13",
+        "title": "Comparing quotes",
+        "instruction": "Compare the quotes on the same basis. Check what’s included, the total price including VAT, guarantees and timescales. Distinguish a service that’s excluded from one for which no price is given.",
+        "why": "You use the same criteria for each quote, and any missing information is still identified as missing."
+      },
+      {
+        "id": "P15",
+        "title": "My scientific research",
+        "instruction": "For each paper you analyse, distinguish the methods, the measured results, the interpretation of those results and the limitations of the study. Never invent references. Don’t turn a hypothesis into a proven finding.",
+        "why": "You set standards of rigour once and can refine them over time. What was measured? What is an interpretation? What is still a hypothesis?",
+        "extra": {
+          "kind": "caution",
+          "text": "You still need the original publications."
+        }
+      },
+      {
+        "id": "P06",
+        "title": "My association",
+        "instruction": "In the minutes, separate decisions, proposals and open questions. For each task agreed on, give the name of the person responsible and the deadline, if known.",
+        "why": "Your request can be short because you’ve already supplied the rules and information elsewhere. The documents and instructions cover what you no longer need to repeat.",
+        "extra": {
+          "kind": "caution",
+          "text": "The assistant only has access to documents you actually provide."
+        },
+        "combination": {
+            "instructions": "Project instructions",
+          "intro": "There’s more to this example than a single instruction. Look at everything the assistant has to work with.",
+          "already": "Already in the project",
+          "documents": [
+            {
+              "label": "A set of minutes you’ve approved.",
+              "detail": "It shows how you’d like the minutes to be presented."
+            },
+            {
+              "label": "The project brief.",
+              "link": "project brief",
+              "detail": "It lists confirmed decisions and ongoing tasks, with their sources."
+            }
+          ],
+          "today": "Added today",
+          "notes": "Your notes from the latest meeting.",
+          "request": "Your request: “Use these notes to draft the minutes of our last meeting.”"
+        }
+      }
+    ],
+    "returnTo": "You can follow the “My home” example above in",
+    "question": "You don’t have to follow these examples to the letter. Use them to spark ideas of your own. Think of something you do. What rules or documents would help you, and what form would you like the result to take?"
   }
 };

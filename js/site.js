@@ -6,7 +6,8 @@ const initialRules = () => ({step:0, answers:{}, adopted:false, confirm:null, re
 const state = {
   r:initialRules(), tip:'start',
   f:{chosen:[], sent:false, last:null, questions:{}},
-  c:{step:0, answers:{}}, expanded:{}
+  c:{step:0, answers:{}}, stage:'LOG-01',
+  expanded:{'body-saviez':true,'body-P02':true}
 };
 const version = document.currentScript.src.split('?')[1];
 function chooseLanguage() {
@@ -70,6 +71,7 @@ function render(code, switching) {
   // Keep the response in view if the visitor changes language while reading it.
   const keepAnswer = switching && state.f.questions.learn && $('p-fiche').classList.contains('on') &&
     $('learnFb').getBoundingClientRect().bottom>head() && $('learn').getBoundingClientRect().top<innerHeight;
+  const point=switching && $('p-plus').classList.contains('on') && window.scrollY>0 && readingPoint();
   S = window.STR[code];
   $('language').value = code;
   $('language').setAttribute('aria-label', S.common.languages);
@@ -101,9 +103,12 @@ S.routes.forEach((r, i) => { const a = el("a"); a.href = "#" + r; if (S.navNum[i
     row.append(a); $('tips').append(row);
   });
   for (const [title,why] of S.quand.consider) $('consider').append(el('h3','',title),el('p','',why));
-  setupRules(); setupSheet(); setupReview();
+  setupRules(); setupSheet(); setupReview(); setupPlus();
   all('.morebtn').forEach(b=>$(b.getAttribute('aria-controls'))._set(!!state.expanded[b.getAttribute('aria-controls')],true));
   route(null, switching);
+  if(point && $(point.id)?.getClientRects().length){
+    window.scrollBy(0,$(point.id).getBoundingClientRect().top-head()-point.y);
+  }
   if(keepAnswer) keepVerdictInView();
 }
 
@@ -124,6 +129,7 @@ function route(event, switching=false) {
   document.title = i === 0 ? S.titles.accueil : S.titles[r] + " — " + S.titles.accueil;
   const sec = parts[1] ? document.querySelector("#p-" + r + ' [data-sec="' + parts[1].replace(/[^a-z0-9]/g, "") + '"]') : null;
   if (switching) return;
+  if (sec && r==='plus') $('body-'+sec.dataset.sec)._set(true,true);
   if (event || sec) focusAt(sec || $('p-'+r).querySelector('h1'));
   window.scrollTo(0,0);
   if (sec) {
@@ -428,9 +434,201 @@ $('critique').onclick=$('cNext').onclick=()=>{
 };
 $('cAgain').onclick=()=>{state.c={step:0,answers:{}};drawReview();enter('source');};
 
+// Optional page. Store only IDs. No translated text from a previous view is reused.
+function linkTo(href,label){
+  const a=el('a','',label);
+  a.href=href;
+  return a;
+}
+function tagged(label,detail,cls=''){
+  const p=el('p',cls);
+  p.append(el('strong','',label),' '+detail);
+  return p;
+}
+function caption(detail){
+  const p=el('p','note caption');
+  p.append(el('span','badge illu',S.common.illu),' '+detail);
+  return p;
+}
+function disclosure(parent,id,title,heading){
+  const b=el('button','btn quiet morebtn',title),box=el('div','gone');
+  b.type='button';
+  b.id='toggle-'+id;
+  box.id='body-'+id;
+  b.setAttribute('aria-controls',box.id);
+  if(heading){
+    const h=el(heading);
+    h.append(b);
+    parent.append(h,box);
+  }else parent.append(b,box);
+  return box;
+}
+function copyBlock(parent,id,source,kind='instruction'){
+  const button=el('button','btn',S.plus.copy[kind].label), msg=el('p','tipmsg');
+  source.id='text-'+id;
+  button.type='button';
+  button.dataset.copy=source.id;
+  button.dataset.destination=kind;
+  msg.setAttribute('role','status');
+  parent.append(source,button,msg);
+  bindCopy(button);
+}
+// Plain message and preview share one string. Interpret only the two marked spans.
+function messageView(raw,preview){
+  const block=el(preview?'div':'pre',preview?'sanswer':'srcline');
+  for(const token of raw.split(/(\*[^*\n]+\*|_[^_\n]+_)/g)){
+    if(token.startsWith('*')||token.startsWith('_')){
+      block.append(preview?el(token[0]==='*'?'strong':'em','',token.slice(1,-1)):el('mark','',token));
+    }else block.append(token);
+  }
+  return block;
+}
+function surprise(box){
+  const P=S.plus,W=P.whatsapp,F=S.fiche;
+  const pos=plain(F.date).indexOf(plain(W.date)),end=pos+W.date.length;
+  const marked=F.date.slice(0,pos)+'*'+F.date.slice(pos,end)+'*'+F.date.slice(end);
+  const raw=[F.hello,marked,'_'+W.sign+'_'].join('\n\n');
+  box.append(el('h2','',W.title),el('p','',W.intro),el('h3','',W.keep));
+  copyBlock(box,'whatsapp',el('div','srcline',W.instruction));
+  const why=el('p','',W.why);why.id='codeWhy';
+  const known=el('p','',W.known);known.id='knownDate';
+  const req=el('p','sprompt',F.request);req.id='waRequest';
+  box.append(why,known,req,el('h3','',W.literal));
+  copyBlock(box,'message',messageView(raw,false),'message');
+  const result=messageView(raw,true);
+  result.id='waExpected';
+  const limit=el('p','',W.limit);
+  limit.append(' ',linkTo('#regles',W.link));
+  box.append(el('h3','',W.expected),result,caption(S.common.illustrated),el('p','',W.action),
+    el('p','verdict',W.payoff),limit);
+  const heading=el('h2','tiphead');
+  heading.id='bitsTitle';
+  heading.append(document.querySelector('#try1 .bulb').cloneNode(true),el('span','',P.bitsTitle));
+  box.append(heading,el('p','',P.bitsIntro));
+  collection(box,P.bits,P.change);
+}
+function collection(parent,entries,label){
+  for(const item of entries){
+    const box=disclosure(parent,item.id,item.title),c=item.combination;
+    if(c){
+      box.append(el('p','',c.intro),el('h2','',c.already),el('h3','',c.instructions));
+    }
+    copyBlock(box,item.id,el('div','srcline',item.instruction));
+    if(c){
+      for(const doc of c.documents){
+        const p=tagged(doc.label,doc.detail);
+        if(doc.link){
+          const [before,after]=doc.label.split(doc.link);
+          p.firstChild.replaceChildren(before,linkTo('#fiche',doc.link),after);
+        }
+        box.append(p);
+      }
+      box.append(el('h2','',c.today),el('p','verdict',c.notes),el('p','sprompt',c.request));
+    }
+    box.append(el('h3','',label),el('p','',item.why));
+    if(item.link)box.lastChild.append(' ',linkTo(item.link.href,item.link.text));
+    if(item.extra)box.append(el('h3','',S.plus[item.extra.kind]),el('p','',item.extra.text));
+  }
+}
+function inspiration(box){
+  const P=S.plus;
+  box.append(el('p','',P.galleryIntro));
+  collection(box,P.activities,P.shows);
+  const back=el('p','after',P.returnTo);
+  back.append(' ',linkTo('#plus-projet',P.sections.find(s=>s.id==='projet').title));
+  box.append(back,el('p','verdict',P.question));
+}
+function project(box){
+  const P=S.plus.project,title=el('h2','',P.title),buttons=el('div','seg'),stage=el('div');
+  title.id='projectTitle';
+  buttons.id='stages';
+  buttons.setAttribute('role','group');
+  buttons.setAttribute('aria-labelledby',title.id);
+  stage.id='stage';
+  stage.setAttribute('aria-live','polite');
+  box.append(title,el('p','',P.intro),caption(P.origin),buttons,stage);
+  const full=disclosure(box,'complete',P.more);
+  full.append(el('p'));
+  copyBlock(full,'complete',el('pre','srcline',P.complete),'complete');
+  choices('stages',P.stages.map(s=>s.id),P.stages.map(s=>s.label),(key,b)=>{
+    state.stage=key;
+    drawStage();
+    const fits=$('situation').getBoundingClientRect().bottom-buttons.getBoundingClientRect().top+6<=innerHeight-head();
+    together(fits?buttons:b,$('situation'));
+  });
+  drawStage();
+}
+function drawStage(){
+  const P=S.plus.project,F=S.fiche;
+  const index=P.stages.findIndex(s=>s.id===state.stage),stage=P.stages[index];
+  const shown=P.stages.slice(0,index+1).map(s=>s.id);
+  const situation=el('p','',stage.situation),card=el('div','srcline'),list=el('ul');
+  pressed('stages',stage.id);
+  situation.id='situation';
+  card.id='projectRules';
+  for(const rule of P.rules.filter(r=>shown.includes(r.stage))){
+    const li=el('li');
+    li.dataset.rule=rule.id;
+    if(rule.stage===stage.id)li.append(el('span','old badge',P.added),' ');
+    li.append(rule.text);list.append(li);
+  }
+  card.append(el('b','',S.regles.rules),list);
+  $('stage').replaceChildren(situation,card);
+  if(stage.brief){
+    const brief=el('div','srcline');
+    brief.id='projectBrief';
+    brief.append(el('b','',F.title));
+    // Fixed teaching example. Do not read or overwrite the visitor’s own selection.
+    for(const keys of [['f1'],['f2','f4'],['f5'],['f8'],['f9']]){
+      const group=el('div'),ul=el('ul');
+      for(const key of keys){
+        const li=el('li','',F.items[key]);
+        li.dataset.item=key;
+        ul.append(li);
+      }
+      group.append(el('strong','',F.heads[fields[keys[0]]]),ul);
+      brief.append(group);
+    }
+    $('stage').append(brief,el('p','',P.distinction));
+  }
+  const payoff=tagged(stage.key,stage.rest);
+  if(stage.link)payoff.append(' ',linkTo(stage.link.href,stage.link.text));
+  const [training,origin]=P.notes(!!stage.brief);
+  $('stage').append(payoff,el('p','',training));
+  $('body-complete').firstChild.textContent=origin;
+}
+function setupPlus(){
+  const renderers={saviez:surprise,projet:project,idees:inspiration};
+  $('doors').replaceChildren();
+  $('sections').replaceChildren();
+  for(const s of S.plus.sections){
+    const a=linkTo('#plus-'+s.id,'');
+    a.className='xp';
+    a.append(el('b','',s.title),s.sub);
+    $('doors').append(a);
+    const card=el('section','card');
+    card.dataset.sec=s.id;
+    $('sections').append(card);
+    const box=disclosure(card,s.id,s.title,'h2');
+    renderers[s.id](box);
+    const close=el('button','btn quiet',S.common.close);
+    close.type='button';
+    close.dataset.close='';
+    box.append(close);
+  }
+  all('#sections .morebtn').forEach(bindDisclosure);
+}
+// Keep the nearest visible reading point when translated paragraphs change height.
+function readingPoint(){
+  const targets=all('#p-plus [id]').filter(n=>n.getClientRects().length);
+  const nearest=targets.map(n=>({id:n.id,y:n.getBoundingClientRect().top-head()}))
+    .sort((a,b)=>Math.abs(a.y)-Math.abs(b.y))[0];
+  return nearest;
+}
+
 /* ---------------- shared: optional parts, tips ---------------- */
 /* an optional part opens under its button and closes again; « Refermer et continuer » brings the visitor back to where the page goes on */
-document.querySelectorAll(".morebtn").forEach(b => {
+function bindDisclosure(b){
   const box = $(b.getAttribute("aria-controls"));
   const set = (v,quiet) => {
     state.expanded[box.id]=v;
@@ -439,17 +637,18 @@ document.querySelectorAll(".morebtn").forEach(b => {
     if (v&&!quiet) under(b,true);
   };
   b.onclick = () => set(box.classList.contains('gone'));
-  box.querySelectorAll('[data-close]').forEach(c=>{
+  box.querySelectorAll(':scope > [data-close]').forEach(c=>{
     c.onclick=()=>{set(false); b.focus({preventScroll:true}); under(b,true);};
   });
   box._set=set;
-});
-document.querySelectorAll('[data-copy]').forEach(b=>{
+}
+function bindCopy(b){
   const msg=b.nextElementSibling, id=b.dataset.copy;
   const isSheet=id==='plain'||id==='markdown';
   const txt=()=>plain(isSheet?sheetText(id==='markdown'):$(id).textContent);
   const done=ok=>{
-    const messages=isSheet?S.fiche:S.tip;
+    if(!b.isConnected)return;
+    const messages=b.dataset.destination?S.plus.copy[b.dataset.destination]:isSheet?S.fiche:S.tip;
     msg.textContent=ok?messages.copied:messages.copyFail;
     if(!ok){
       const range=document.createRange(),selection=window.getSelection();
@@ -459,6 +658,8 @@ document.querySelectorAll('[data-copy]').forEach(b=>{
     if(b.getClientRects().length)together(b,msg);
   };
   b.onclick = () => { try { navigator.clipboard.writeText(txt()).then(() => done(true), () => done(false)); } catch (e) { done(false); } };
-});
+}
+all('.morebtn').forEach(bindDisclosure);
+all('[data-copy]').forEach(bindCopy);
 boot();
 })();
